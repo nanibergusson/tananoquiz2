@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brachial Plexus — Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root, [data-theme="dark"] {
+  --bg:#09090b; --bg1:#0f0f12; --bg2:#18181b; --bg3:#27272a;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.10); --border3:rgba(255,255,255,0.16);
+  --text:#fafafa; --text2:#a1a1aa; --text3:#52525b;
+  --header-bg:rgba(9,9,11,0.90);
+  --grid-line:rgba(255,255,255,0.025);
+  --spotlight:rgba(139,92,246,0.08);
+  --violet-dim:rgba(139,92,246,0.15); --violet-border:rgba(139,92,246,0.30); --violet-text:#c4b5fd;
+  --emerald-dim:rgba(16,185,129,0.12); --emerald-border:rgba(16,185,129,0.28); --emerald-text:#6ee7b7;
+  --sky-dim:rgba(56,189,248,0.12); --sky-border:rgba(56,189,248,0.28); --sky-text:#7dd3fc;
+  --rose-dim:rgba(251,113,133,0.12); --rose-border:rgba(251,113,133,0.28); --rose-text:#fda4af;
+  --amber-dim:rgba(251,191,36,0.12); --amber-border:rgba(251,191,36,0.28); --amber-text:#fde68a;
+  --success:#22c55e; --success-dim:rgba(34,197,94,0.12); --success-ring:rgba(34,197,94,0.20);
+  --danger:#ef4444; --danger-dim:rgba(239,68,68,0.12); --danger-ring:rgba(239,68,68,0.20);
+  --drag-bg:rgba(56,189,248,0.10); --drag-border:#38bdf8;
+  --zone-hover:rgba(139,92,246,0.04); --ph-color:#3f3f46;
+  --track-bg:rgba(52,52,58,1); --thumb-bg:#71717a;
+  --sec-btn-bg:rgba(255,255,255,0.04); --sec-btn-hover:rgba(255,255,255,0.08);
+  --drawer-bg:#111114; --drawer-handle:rgba(255,255,255,0.15);
+  --fab-bg:#18181b; --fab-border:rgba(255,255,255,0.14);
+}
+[data-theme="light"] {
+  --bg:#ffffff; --bg1:#fafafa; --bg2:#f4f4f5; --bg3:#e4e4e7;
+  --border:rgba(0,0,0,0.06); --border2:rgba(0,0,0,0.09); --border3:rgba(0,0,0,0.14);
+  --text:#09090b; --text2:#52525b; --text3:#a1a1aa;
+  --header-bg:rgba(255,255,255,0.92);
+  --grid-line:rgba(0,0,0,0.04);
+  --spotlight:rgba(139,92,246,0.04);
+  --violet-dim:rgba(139,92,246,0.08); --violet-border:rgba(139,92,246,0.25); --violet-text:#6d28d9;
+  --emerald-dim:rgba(16,185,129,0.08); --emerald-border:rgba(16,185,129,0.22); --emerald-text:#065f46;
+  --sky-dim:rgba(56,189,248,0.08); --sky-border:rgba(56,189,248,0.22); --sky-text:#075985;
+  --rose-dim:rgba(251,113,133,0.08); --rose-border:rgba(251,113,133,0.22); --rose-text:#9f1239;
+  --amber-dim:rgba(251,191,36,0.10); --amber-border:rgba(251,191,36,0.30); --amber-text:#78350f;
+  --success:#16a34a; --success-dim:rgba(22,163,74,0.08); --success-ring:rgba(22,163,74,0.18);
+  --danger:#dc2626; --danger-dim:rgba(220,38,38,0.08); --danger-ring:rgba(220,38,38,0.18);
+  --drag-bg:rgba(2,132,199,0.06); --drag-border:#0284c7;
+  --zone-hover:rgba(139,92,246,0.03); --ph-color:#d4d4d8;
+  --track-bg:#e4e4e7; --thumb-bg:#a1a1aa;
+  --sec-btn-bg:rgba(0,0,0,0.03); --sec-btn-hover:rgba(0,0,0,0.07);
+  --drawer-bg:#f8f8f9; --drawer-handle:rgba(0,0,0,0.18);
+  --fab-bg:#f4f4f5; --fab-border:rgba(0,0,0,0.14);
+}
+:root {
+  --violet:#8b5cf6; --emerald:#10b981; --sky:#38bdf8; --rose:#fb7185; --amber:#fbbf24;
+  --radius:8px; --radius-lg:12px; --radius-xl:16px;
+}
+
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body {
+  background:var(--bg); color:var(--text); font-family:'Geist',sans-serif;
+  min-height:100vh; overflow-x:hidden; transition:background .25s,color .25s;
+  /* leave room for bottom drawer on mobile */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:48px 48px; pointer-events:none; z-index:0;
+}
+.spotlight { position:fixed; top:-40%; left:50%; transform:translateX(-50%); width:800px; height:600px; background:radial-gradient(ellipse at center,var(--spotlight) 0%,transparent 70%); pointer-events:none; z-index:0; }
+
+/* ── Header ── */
+header {
+  position:sticky; top:0; z-index:100;
+  background:var(--header-bg);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+  padding-top: env(safe-area-inset-top);
+}
+.header-inner {
+  max-width:1200px; margin:0 auto;
+  padding:0 16px;
+  height:56px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand { display:flex; align-items:center; gap:9px; min-width:0; }
+.brand-icon {
+  width:28px; height:28px; border-radius:6px;
+  background:linear-gradient(135deg,var(--violet),#6366f1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; flex-shrink:0; position:relative; overflow:hidden;
+}
+.brand-icon::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent); }
+.brand-name { font-size:14px; font-weight:500; color:var(--text); letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.brand-sub  { font-size:11px; color:var(--text3); font-family:'Geist Mono',monospace; white-space:nowrap; }
+
+.header-right { display:flex; align-items:center; gap:7px; flex-shrink:0; }
+
+.score-badge {
+  font-family:'Geist Mono',monospace; font-size:12px; color:var(--text2);
+  background:var(--bg2); border:1px solid var(--border2);
+  padding:4px 12px; border-radius:20px; white-space:nowrap;
+}
+.score-badge strong { color:var(--emerald); font-weight:500; }
+
+.btn {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:6px 12px; font-size:13px; font-weight:500;
+  font-family:'Geist',sans-serif; border-radius:var(--radius);
+  border:1px solid var(--border3); background:var(--bg2);
+  color:var(--text2); cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.btn:active { transform:scale(0.97); background:var(--bg3); color:var(--text); }
+
+/* theme toggle */
+.theme-toggle {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 9px 5px 7px; border-radius:var(--radius);
+  border:1px solid var(--border3); background:var(--bg2);
+  cursor:pointer; user-select:none;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.theme-toggle:active { background:var(--bg3); }
+.toggle-track {
+  position:relative; width:34px; height:19px; border-radius:20px;
+  background:var(--track-bg); border:1px solid var(--border3);
+  transition:background .25s,border-color .25s; flex-shrink:0;
+}
+[data-theme="light"] .toggle-track { background:#7c3aed; border-color:#7c3aed; }
+.toggle-thumb {
+  position:absolute; top:3px; left:3px; width:11px; height:11px;
+  border-radius:50%; background:var(--thumb-bg);
+  transition:transform .22s cubic-bezier(.4,0,.2,1),background .22s;
+}
+[data-theme="light"] .toggle-thumb { transform:translateX(15px); background:#fff; }
+.icon-sun,.icon-moon { width:13px; height:13px; flex-shrink:0; transition:opacity .2s,transform .25s; color:var(--text2); }
+[data-theme="dark"]  .icon-sun  { opacity:0.3; }
+[data-theme="dark"]  .icon-moon { opacity:0.9; }
+[data-theme="light"] .icon-sun  { opacity:1; transform:rotate(20deg); color:#f59e0b; }
+[data-theme="light"] .icon-moon { opacity:0.3; }
+
+/* progress */
+.progress-track { height:2px; background:var(--bg3); overflow:hidden; }
+.progress-fill {
+  height:100%; background:linear-gradient(90deg,var(--violet),var(--sky));
+  transition:width .5s cubic-bezier(.4,0,.2,1); width:0%; position:relative;
+}
+.progress-fill::after {
+  content:''; position:absolute; right:0; top:0; bottom:0; width:60px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5));
+  animation:shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100%{opacity:0} 50%{opacity:1} }
+
+/* ── DESKTOP layout ── */
+.main {
+  position:relative; z-index:1; max-width:1200px; margin:0 auto;
+  padding:28px 24px 80px;
+  display:grid; grid-template-columns:1fr 200px; gap:20px; align-items:start;
+}
+
+/* ── MOBILE: bank becomes bottom drawer ── */
+/* FAB chip counter — shown on mobile only */
+.chip-fab {
+  display:none;
+}
+
+/* Drawer overlay */
+.drawer-overlay {
+  display:none;
+  position:fixed; inset:0; background:rgba(0,0,0,0.5);
+  z-index:200; opacity:0; transition:opacity .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-overlay.open { opacity:1; }
+
+/* Bottom drawer */
+.chip-drawer {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0;
+  z-index:201;
+  background:var(--drawer-bg);
+  border-top:1px solid var(--border2);
+  border-radius:20px 20px 0 0;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.32,0,.07,1);
+  max-height:70vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.chip-drawer.open { transform:translateY(0); }
+.drawer-handle-bar {
+  width:36px; height:4px; border-radius:2px;
+  background:var(--drawer-handle); margin:12px auto 0;
+}
+.drawer-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px 10px;
+  border-bottom:1px solid var(--border);
+}
+.drawer-title {
+  font-size:13px; font-weight:500; color:var(--text2);
+  font-family:'Geist Mono',monospace; letter-spacing:.06em; text-transform:uppercase;
+}
+.drawer-close {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--bg3); border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--text2); font-size:16px; line-height:1;
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-chips {
+  overflow-y:auto; padding:12px 14px 16px;
+  display:flex; flex-wrap:wrap; gap:7px;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Desktop chip bank (side column) */
+.bank-card {
+  position:sticky; top:72px;
+  background:var(--bg1); border:1px solid var(--border2);
+  border-radius:var(--radius-xl); padding:14px 12px;
+  max-height:calc(100vh - 92px); overflow-y:auto;
+}
+[data-theme="light"] .bank-card { box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+[data-theme="dark"]  .bank-card { box-shadow:inset 0 1px 0 rgba(255,255,255,0.04); }
+.bank-card::-webkit-scrollbar { width:3px; }
+.bank-card::-webkit-scrollbar-thumb { background:var(--bg3); border-radius:2px; }
+.bank-header {
+  font-size:10px; font-weight:500; letter-spacing:.10em; text-transform:uppercase;
+  color:var(--text3); font-family:'Geist Mono',monospace; padding:0 4px; margin-bottom:12px;
+}
+#chip-bank { display:flex; flex-direction:column; gap:5px; }
+
+/* ── Section separators ── */
+.section-sep { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+.sep-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.sep-label {
+  font-size:11px; font-weight:500; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--text3); font-family:'Geist Mono',monospace;
+}
+.sep-line { flex:1; height:1px; background:var(--border); min-width:10px; }
+.sec-status {
+  font-family:'Geist Mono',monospace; font-size:10px; color:var(--text3);
+  background:var(--bg3); border:1px solid var(--border);
+  padding:2px 8px; border-radius:20px; white-space:nowrap; flex-shrink:0;
+  transition:all .2s;
+}
+.sec-status.has-correct { color:var(--emerald); border-color:rgba(34,197,94,0.25); background:rgba(34,197,94,0.07); }
+.sec-status.has-wrong   { color:var(--danger);  border-color:rgba(239,68,68,0.25);  background:rgba(239,68,68,0.07); }
+.sec-status.all-done    { color:var(--success); border-color:var(--success-ring);   background:var(--success-dim); }
+
+.sec-reset-btn {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 9px; font-size:11px; font-weight:500;
+  font-family:'Geist',sans-serif; border-radius:6px;
+  border:1px solid var(--border2); background:var(--sec-btn-bg);
+  color:var(--text3); cursor:pointer; flex-shrink:0;
+  opacity:0; pointer-events:none; letter-spacing:-0.01em;
+  transition:background .15s,color .15s,opacity .15s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.sec-reset-btn.visible { opacity:1; pointer-events:auto; }
+.sec-reset-btn:active { background:var(--sec-btn-hover); color:var(--text2); transform:scale(0.96); }
+
+.zone-group { margin-bottom:18px; }
+
+/* ── Drop zones ── */
+.drop-zone {
+  position:relative; min-height:48px; border-radius:var(--radius-lg);
+  border:1px solid var(--border2); background:var(--bg1);
+  display:flex; align-items:center; padding:6px 14px; margin-bottom:7px;
+  transition:border-color .15s,background .15s,transform .12s,box-shadow .15s;
+  gap:10px; overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Aceternity gradient border */
+.drop-zone::before {
+  content:''; position:absolute; inset:0; border-radius:var(--radius-lg); padding:1px;
+  background:linear-gradient(135deg,transparent,transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .2s; pointer-events:none;
+}
+.drop-zone:not(.filled):hover::before { background:linear-gradient(135deg,var(--violet),var(--sky)); opacity:1; }
+.drop-zone:not(.filled):hover { background:var(--zone-hover); transform:translateY(-1px); }
+
+/* Touch/pointer active state for mobile */
+.drop-zone.touch-active {
+  border-color:var(--drag-border); background:var(--drag-bg);
+  box-shadow:0 0 0 1px var(--drag-border); transform:scale(1.005);
+}
+.drop-zone.drag-over {
+  border-color:var(--drag-border); background:var(--drag-bg);
+  box-shadow:0 0 0 1px var(--drag-border); transform:scale(1.005);
+}
+.drop-zone.correct {
+  border-color:var(--success); background:var(--success-dim);
+  box-shadow:0 0 0 1px var(--success-ring); animation:pop .35s cubic-bezier(.175,.885,.32,1.275);
+}
+.drop-zone.wrong {
+  border-color:var(--danger); background:var(--danger-dim);
+  box-shadow:0 0 0 1px var(--danger-ring); animation:shake .4s ease;
+}
+@keyframes pop   { 0%{transform:scale(.96)} 55%{transform:scale(1.025)} 100%{transform:scale(1)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+.zone-placeholder { font-size:12px; color:var(--ph-color); font-family:'Geist Mono',monospace; flex:1; }
+.filled .zone-placeholder { display:none; }
+.zone-placed-text { font-size:13px; font-weight:500; flex:1; letter-spacing:-0.01em; }
+.correct .zone-placed-text { color:var(--success); }
+.wrong   .zone-placed-text { color:var(--danger); }
+.zone-hint {
+  font-family:'Geist Mono',monospace; font-size:10px; color:var(--text3);
+  background:var(--bg3); border:1px solid var(--border);
+  padding:2px 8px; border-radius:20px; margin-left:auto; flex-shrink:0; letter-spacing:.04em;
+}
+.filled .zone-hint { display:none; }
+.status-icon { font-size:13px; font-weight:600; flex-shrink:0; display:none; }
+.correct .status-icon { display:block; color:var(--success); }
+.wrong   .status-icon { display:block; color:var(--danger); }
+
+/* ── Chips ── */
+.chip {
+  display:inline-flex; align-items:center;
+  padding:6px 12px; border-radius:var(--radius);
+  font-size:12px; font-weight:500; cursor:grab;
+  border:1px solid; white-space:nowrap; letter-spacing:-0.01em;
+  position:relative; overflow:hidden; user-select:none;
+  transition:transform .12s,opacity .12s,box-shadow .12s;
+  -webkit-tap-highlight-color:transparent; touch-action:none;
+}
+.chip::after {
+  content:''; position:absolute; top:0; left:-100%; bottom:0; width:50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);
+  transform:skewX(-20deg); transition:left .3s ease;
+}
+.chip:hover::after { left:150%; }
+.chip:hover { transform:translateX(-3px); box-shadow:3px 3px 0 rgba(0,0,0,.15); }
+.chip:active, .chip.touching { cursor:grabbing; opacity:0.9; transform:scale(1.06); box-shadow:0 8px 24px rgba(0,0,0,.35); z-index:300; }
+.chip.dragging { opacity:.3; transform:none; }
+
+.chip-violet { background:var(--violet-dim); border-color:var(--violet-border); color:var(--violet-text); }
+.chip-emerald{ background:var(--emerald-dim); border-color:var(--emerald-border); color:var(--emerald-text); }
+.chip-sky    { background:var(--sky-dim); border-color:var(--sky-border); color:var(--sky-text); }
+.chip-rose   { background:var(--rose-dim); border-color:var(--rose-border); color:var(--rose-text); }
+.chip-amber  { background:var(--amber-dim); border-color:var(--amber-border); color:var(--amber-text); }
+
+/* Ghost chip that follows finger */
+#touch-ghost {
+  position:fixed; pointer-events:none; z-index:500;
+  transform:translate(-50%,-50%) scale(1.08);
+  opacity:0.85; display:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+}
+
+@keyframes fadeSlideIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+.zone-group.resetting .drop-zone { animation:fadeSlideIn .25s ease forwards; }
+@keyframes chipIn { from{opacity:0;transform:translateX(8px)} to{opacity:1;transform:translateX(0)} }
+.chip.returning { animation:chipIn .2s ease forwards; }
+
+/* ── Victory ── */
+#victory {
+  display:none; grid-column:1/-1; position:relative;
+  background:linear-gradient(135deg,var(--success-dim),var(--sky-dim));
+  border:1px solid var(--success-ring); border-radius:var(--radius-xl);
+  padding:24px 20px; text-align:center; overflow:hidden;
+  animation:pop .5s cubic-bezier(.175,.885,.32,1.275);
+}
+#victory::before {
+  content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+  width:300px; height:200px;
+  background:radial-gradient(ellipse,var(--success-dim),transparent 70%);
+  pointer-events:none;
+}
+#victory h3 { font-size:20px; font-weight:600; letter-spacing:-0.02em; color:var(--success); margin-bottom:6px; }
+#victory p  { font-size:13px; color:var(--text2); font-family:'Geist Mono',monospace; }
+.v-score {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--bg2); border:1px solid var(--border2);
+  border-radius:20px; padding:5px 16px; font-size:12px;
+  font-family:'Geist Mono',monospace; color:var(--text2); margin-top:10px;
+}
+.v-score strong { color:var(--success); }
+
+/* ── MOBILE overrides ── */
+@media (max-width:640px) {
+  /* Hide side bank; show FAB + drawer instead */
+  .bank-col { display:none !important; }
+
+  .chip-fab {
+    display:flex;
+    position:fixed;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    right:18px;
+    z-index:150;
+    align-items:center; gap:8px;
+    padding:10px 16px 10px 12px;
+    background:var(--fab-bg);
+    border:1px solid var(--fab-border);
+    border-radius:28px;
+    cursor:pointer;
+    box-shadow:0 4px 20px rgba(0,0,0,.35);
+    font-family:'Geist',sans-serif; font-size:13px; font-weight:500;
+    color:var(--text2);
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    transition:transform .15s,background .15s;
+  }
+  .chip-fab:active { transform:scale(0.95); background:var(--bg3); }
+  .chip-fab-count {
+    min-width:22px; height:22px; border-radius:11px;
+    background:var(--violet); color:#fff; font-size:11px; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Geist Mono',monospace;
+  }
+
+  .drawer-overlay { display:block; }
+  .chip-drawer { display:block; }
+
+  /* Drawer chips wrap in rows on mobile */
+  .drawer-chips {
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .drawer-chips .chip {
+    font-size:12px;
+    padding:7px 13px;
+    flex-shrink:0;
+  }
+
+  .main {
+    grid-template-columns:1fr;
+    padding:16px 14px calc(90px + env(safe-area-inset-bottom));
+    gap:0;
+  }
+
+  .drop-zone { min-height:46px; padding:6px 12px; }
+  .zone-placed-text { font-size:12px; }
+
+  .header-inner { padding:0 14px; height:52px; }
+  .brand-sub { display:none; }
+  .score-badge { padding:4px 10px; font-size:11px; }
+  .btn { padding:5px 10px; font-size:12px; }
+  .theme-toggle { padding:5px 8px 5px 6px; }
+
+  #victory { grid-column:1/-1; }
+}
+
+@media (min-width:641px) {
+  .chip-fab, .drawer-overlay, .chip-drawer { display:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="spotlight"></div>
+
+<!-- Ghost chip that follows touch -->
+<div id="touch-ghost"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-name">Brachial Plexus Quiz</div>
+        <div class="brand-sub">anatomy · drag & drop</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="score-badge"><strong id="sc-c">0</strong>/<span id="sc-a">0</span></div>
+
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+
+      <button class="btn" onclick="resetQuiz()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+
+<!-- FAB for mobile: opens chip drawer -->
+<button class="chip-fab" onclick="openDrawer()" aria-label="Open label bank">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+  Labels
+  <span class="chip-fab-count" id="fab-count">22</span>
+</button>
+
+<!-- Drawer overlay -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+
+<!-- Bottom sheet drawer -->
+<div class="chip-drawer" id="chip-drawer">
+  <div class="drawer-handle-bar"></div>
+  <div class="drawer-header">
+    <span class="drawer-title">Label bank</span>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+  <div class="drawer-chips" id="chip-bank-mobile"></div>
+</div>
+
+<div class="main">
+  <div id="board-col"></div>
+
+  <!-- Desktop bank column -->
+  <div class="bank-col">
+    <div class="bank-card">
+      <div class="bank-header">Label bank</div>
+      <div id="chip-bank"></div>
+    </div>
+  </div>
+
+  <div id="victory">
+    <h3 id="v-title">Complete!</h3>
+    <p id="v-sub">All structures placed.</p>
+    <div class="v-score"><strong id="v-pct">0%</strong>&nbsp;·&nbsp;<span id="v-detail"></span></div>
+  </div>
+</div>
+
+<script>
+/* ── Theme ── */
+function initTheme(){
+  const s=localStorage.getItem('bpq-theme');
+  const p=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
+  applyTheme(s||p,false);
+}
+function applyTheme(t,save=true){
+  document.documentElement.setAttribute('data-theme',t);
+  if(save) localStorage.setItem('bpq-theme',t);
+}
+function toggleTheme(){ applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); }
+
+/* ── Data ── */
+const ZONES=[
+  {id:'c5', g:'Roots',   hint:'root',    chip:'C5 root',                        cc:'chip-violet', pip:'#8b5cf6'},
+  {id:'c6', g:'Roots',   hint:'root',    chip:'C6 root',                        cc:'chip-violet', pip:'#8b5cf6'},
+  {id:'c7', g:'Roots',   hint:'root',    chip:'C7 root',                        cc:'chip-violet', pip:'#8b5cf6'},
+  {id:'c8', g:'Roots',   hint:'root',    chip:'C8 root',                        cc:'chip-violet', pip:'#8b5cf6'},
+  {id:'t1', g:'Roots',   hint:'root',    chip:'T1 root',                        cc:'chip-violet', pip:'#8b5cf6'},
+  {id:'ut', g:'Trunks',  hint:'trunk',   chip:'Upper trunk (C5–C6)',            cc:'chip-emerald',pip:'#10b981'},
+  {id:'mt', g:'Trunks',  hint:'trunk',   chip:'Middle trunk (C7)',              cc:'chip-emerald',pip:'#10b981'},
+  {id:'lt', g:'Trunks',  hint:'trunk',   chip:'Lower trunk (C8–T1)',            cc:'chip-emerald',pip:'#10b981'},
+  {id:'lc', g:'Cords',   hint:'cord',    chip:'Lateral cord',                   cc:'chip-sky',    pip:'#38bdf8'},
+  {id:'pc', g:'Cords',   hint:'cord',    chip:'Posterior cord',                 cc:'chip-sky',    pip:'#38bdf8'},
+  {id:'mc', g:'Cords',   hint:'cord',    chip:'Medial cord',                    cc:'chip-sky',    pip:'#38bdf8'},
+  {id:'msc',g:'Terminal',hint:'terminal',chip:'Musculocutaneous n.',            cc:'chip-rose',   pip:'#fb7185'},
+  {id:'med',g:'Terminal',hint:'terminal',chip:'Median nerve',                   cc:'chip-rose',   pip:'#fb7185'},
+  {id:'rad',g:'Terminal',hint:'terminal',chip:'Radial nerve',                   cc:'chip-rose',   pip:'#fb7185'},
+  {id:'ax', g:'Terminal',hint:'terminal',chip:'Axillary nerve',                 cc:'chip-rose',   pip:'#fb7185'},
+  {id:'uln',g:'Terminal',hint:'terminal',chip:'Ulnar nerve',                    cc:'chip-rose',   pip:'#fb7185'},
+  {id:'ct', g:'Tunnels', hint:'tunnel',  chip:'Carpal tunnel (median)',         cc:'chip-amber',  pip:'#fbbf24'},
+  {id:'cub',g:'Tunnels', hint:'tunnel',  chip:'Cubital tunnel (ulnar)',         cc:'chip-amber',  pip:'#fbbf24'},
+  {id:'guy',g:'Tunnels', hint:'tunnel',  chip:"Guyon's canal (ulnar)",          cc:'chip-amber',  pip:'#fbbf24'},
+  {id:'spi',g:'Tunnels', hint:'tunnel',  chip:'Spiral groove (radial)',         cc:'chip-amber',  pip:'#fbbf24'},
+  {id:'pro',g:'Tunnels', hint:'tunnel',  chip:'Pronator tunnel (median)',       cc:'chip-amber',  pip:'#fbbf24'},
+  {id:'qls',g:'Tunnels', hint:'tunnel',  chip:'Quadrilateral space (axillary)',cc:'chip-amber',  pip:'#fbbf24'},
+];
+const GM={
+  'Roots':    {label:'Roots (C5–T1)',               pip:'#8b5cf6'},
+  'Trunks':   {label:'Trunks',                      pip:'#10b981'},
+  'Cords':    {label:'Cords',                       pip:'#38bdf8'},
+  'Terminal': {label:'Terminal nerves',              pip:'#fb7185'},
+  'Tunnels':  {label:'Tunnels & compression sites', pip:'#fbbf24'},
+};
+
+let state={}, dragging=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function totals(){let c=0,a=0;Object.values(state).forEach(v=>{a++;if(v.correct)c++;});return{c,a};}
+
+/* ── Drawer (mobile) ── */
+function openDrawer(){
+  document.getElementById('chip-drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('chip-drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── Build board ── */
+function buildBoard(){
+  document.getElementById('board-col').innerHTML='';
+  document.getElementById('chip-bank').innerHTML='';
+  document.getElementById('chip-bank-mobile').innerHTML='';
+  document.getElementById('victory').style.display='none';
+  state={};
+
+  const col=document.getElementById('board-col');
+  const groups=[...new Set(ZONES.map(z=>z.g))];
+
+  groups.forEach(g=>{
+    const m=GM[g];
+    const wrap=document.createElement('div');
+    wrap.className='zone-group'; wrap.dataset.group=g;
+
+    const sep=document.createElement('div'); sep.className='section-sep';
+    sep.innerHTML=`
+      <div class="sep-dot" style="background:${m.pip};box-shadow:0 0 6px ${m.pip}55"></div>
+      <span class="sep-label">${m.label}</span>
+      <div class="sep-line"></div>
+      <span class="sec-status" id="status-${g}"></span>
+      <button class="sec-reset-btn" id="secbtn-${g}" onclick="resetSection('${g}')" title="Reset section">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Retry
+      </button>`;
+    wrap.appendChild(sep);
+
+    ZONES.filter(z=>z.g===g).forEach(z=>wrap.appendChild(makeZoneEl(z)));
+    col.appendChild(wrap);
+  });
+
+  const bank=document.getElementById('chip-bank');
+  const bankMobile=document.getElementById('chip-bank-mobile');
+  shuffle([...ZONES]).forEach(z=>{
+    bank.appendChild(makeChipEl(z, false));
+    bankMobile.appendChild(makeChipEl(z, true));
+  });
+
+  updateScore();
+  updateFabCount();
+}
+
+/* ── Make zone element ── */
+function makeZoneEl(z){
+  const dz=document.createElement('div');
+  dz.className='drop-zone'; dz.id='zone-'+z.id; dz.dataset.zoneId=z.id;
+  const icon=document.createElement('span'); icon.className='status-icon'; dz.appendChild(icon);
+  const ph=document.createElement('span'); ph.className='zone-placeholder'; ph.textContent='Drop here…'; dz.appendChild(ph);
+  const hint=document.createElement('span'); hint.className='zone-hint'; hint.textContent=z.hint; dz.appendChild(hint);
+  // Desktop drag-and-drop
+  dz.addEventListener('dragover', e=>{e.preventDefault(); if(!state[z.id]) dz.classList.add('drag-over');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', onDrop);
+  return dz;
+}
+
+/* ── Make chip element ── */
+function makeChipEl(z, isMobile){
+  const c=document.createElement('div');
+  const suffix=isMobile?'-m':'';
+  c.className='chip '+z.cc;
+  c.id='chip-'+z.id+suffix;
+  c.draggable=true;
+  c.dataset.chipId=z.id;
+  c.textContent=z.chip;
+
+  // Desktop drag
+  c.addEventListener('dragstart',e=>{
+    dragging=z.id;
+    c.classList.add('dragging');
+    e.dataTransfer.effectAllowed='move';
+    // Also mark the other copy
+    const other=document.getElementById('chip-'+z.id+(isMobile?'':'-m'));
+    if(other) other.classList.add('dragging');
+  });
+  c.addEventListener('dragend',()=>{
+    c.classList.remove('dragging');
+    const other=document.getElementById('chip-'+z.id+(isMobile?'':'-m'));
+    if(other) other.classList.remove('dragging');
+    dragging=null;
+  });
+
+  // Touch drag (mobile)
+  c.addEventListener('touchstart', onTouchStart, {passive:false});
+  return c;
+}
+
+/* ── Desktop drop ── */
+function onDrop(e){
+  e.preventDefault();
+  const dz=e.currentTarget; dz.classList.remove('drag-over');
+  const zid=dz.dataset.zoneId;
+  if(state[zid]||!dragging) return;
+  placeChip(zid, dragging);
+  dragging=null;
+}
+
+/* ── Place chip into zone (shared by mouse+touch) ── */
+function placeChip(zid, chipId){
+  // Remove both copies of the chip (desktop + mobile bank)
+  const c1=document.getElementById('chip-'+chipId);
+  const c2=document.getElementById('chip-'+chipId+'-m');
+  if(c1){c1.draggable=false; c1.remove();}
+  if(c2){c2.draggable=false; c2.remove();}
+
+  const ok=chipId===zid;
+  state[zid]={placed:chipId, correct:ok};
+
+  const dz=document.getElementById('zone-'+zid);
+  dz.classList.add('filled', ok?'correct':'wrong');
+  dz.querySelector('.status-icon').textContent=ok?'✓':'✗';
+
+  const pz=ZONES.find(v=>v.id===chipId);
+  const tz=ZONES.find(v=>v.id===zid);
+  const lbl=document.createElement('span'); lbl.className='zone-placed-text';
+  lbl.textContent=ok ? pz.chip : `${pz.chip}  ·  correct: ${tz.chip}`;
+  dz.insertBefore(lbl, dz.querySelector('.zone-hint'));
+
+  const g=ZONES.find(v=>v.id===zid).g;
+  updateSectionStatus(g);
+  updateScore();
+  updateFabCount();
+  closeDrawer();
+
+  if(Object.keys(state).length===ZONES.length) showVictory();
+}
+
+/* ── Touch drag implementation ── */
+let touchChipId=null, touchGhost=null, lastZoneUnder=null;
+
+function onTouchStart(e){
+  if(e.touches.length!==1) return;
+  e.preventDefault();
+  const chip=e.currentTarget;
+  touchChipId=chip.dataset.chipId;
+
+  // Build ghost
+  const ghost=document.getElementById('touch-ghost');
+  ghost.className='chip '+chip.className.replace('chip ','').replace('touching','').trim();
+  ghost.textContent=chip.textContent;
+  ghost.style.display='inline-flex';
+
+  const t=e.touches[0];
+  ghost.style.left=t.clientX+'px';
+  ghost.style.top=t.clientY+'px';
+
+  chip.classList.add('touching');
+
+  document.addEventListener('touchmove', onTouchMove, {passive:false});
+  document.addEventListener('touchend',  onTouchEnd,  {passive:false});
+  document.addEventListener('touchcancel',onTouchEnd, {passive:false});
+}
+
+function onTouchMove(e){
+  if(e.touches.length!==1) return;
+  e.preventDefault();
+  const t=e.touches[0];
+  const ghost=document.getElementById('touch-ghost');
+  ghost.style.left=t.clientX+'px';
+  ghost.style.top=t.clientY+'px';
+
+  // Highlight zone under finger
+  ghost.style.display='none';
+  const el=document.elementFromPoint(t.clientX, t.clientY);
+  ghost.style.display='inline-flex';
+
+  const zone=el ? el.closest('.drop-zone') : null;
+
+  if(lastZoneUnder && lastZoneUnder!==zone){
+    lastZoneUnder.classList.remove('touch-active');
+  }
+  if(zone && !state[zone.dataset.zoneId]){
+    zone.classList.add('touch-active');
+    lastZoneUnder=zone;
+  } else {
+    lastZoneUnder=null;
+  }
+}
+
+function onTouchEnd(e){
+  e.preventDefault();
+  const ghost=document.getElementById('touch-ghost');
+
+  let dropZone=null;
+  if(e.changedTouches.length){
+    const t=e.changedTouches[0];
+    ghost.style.display='none';
+    const el=document.elementFromPoint(t.clientX, t.clientY);
+    ghost.style.display='inline-flex';
+    dropZone=el ? el.closest('.drop-zone') : null;
+  }
+
+  ghost.style.display='none';
+  if(lastZoneUnder){ lastZoneUnder.classList.remove('touch-active'); lastZoneUnder=null; }
+
+  // Clean up touching state on both chip copies
+  if(touchChipId){
+    const c1=document.getElementById('chip-'+touchChipId);
+    const c2=document.getElementById('chip-'+touchChipId+'-m');
+    if(c1) c1.classList.remove('touching');
+    if(c2) c2.classList.remove('touching');
+  }
+
+  document.removeEventListener('touchmove', onTouchMove);
+  document.removeEventListener('touchend',  onTouchEnd);
+  document.removeEventListener('touchcancel',onTouchEnd);
+
+  if(dropZone && touchChipId && !state[dropZone.dataset.zoneId]){
+    placeChip(dropZone.dataset.zoneId, touchChipId);
+  }
+  touchChipId=null;
+}
+
+/* ── Return chip to both banks ── */
+function returnChipToBanks(z){
+  const bank=document.getElementById('chip-bank');
+  const bankM=document.getElementById('chip-bank-mobile');
+  if(!document.getElementById('chip-'+z.id)){
+    const c=makeChipEl(z,false); c.classList.add('returning');
+    c.addEventListener('animationend',()=>c.classList.remove('returning'),{once:true});
+    bank.appendChild(c);
+  }
+  if(!document.getElementById('chip-'+z.id+'-m')){
+    const cm=makeChipEl(z,true); cm.classList.add('returning');
+    cm.addEventListener('animationend',()=>cm.classList.remove('returning'),{once:true});
+    bankM.appendChild(cm);
+  }
+}
+
+/* ── Reset one section ── */
+function resetSection(g){
+  const zonesInGroup=ZONES.filter(z=>z.g===g);
+  const wrap=document.querySelector(`.zone-group[data-group="${g}"]`);
+
+  zonesInGroup.forEach(z=>{
+    if(state[z.id]){ delete state[z.id]; returnChipToBanks(z); }
+  });
+
+  wrap.querySelectorAll('.drop-zone').forEach(el=>el.remove());
+  wrap.classList.add('resetting');
+  wrap.addEventListener('animationend',()=>wrap.classList.remove('resetting'),{once:true});
+  zonesInGroup.forEach((z,i)=>{
+    const el=makeZoneEl(z); el.style.animationDelay=`${i*30}ms`;
+    wrap.appendChild(el);
+  });
+
+  document.getElementById('victory').style.display='none';
+  updateSectionStatus(g);
+  updateScore();
+  updateFabCount();
+}
+
+/* ── Section status ── */
+function updateSectionStatus(g){
+  const zg=ZONES.filter(z=>z.g===g);
+  const total=zg.length;
+  const placed=zg.filter(z=>state[z.id]).length;
+  const correct=zg.filter(z=>state[z.id]&&state[z.id].correct).length;
+  const hasWrong=zg.some(z=>state[z.id]&&!state[z.id].correct);
+  const badge=document.getElementById('status-'+g);
+  const btn=document.getElementById('secbtn-'+g);
+  if(placed===0){ badge.textContent=''; badge.className='sec-status'; btn.classList.remove('visible'); return; }
+  badge.textContent=`${correct}/${total}`;
+  if(placed===total&&!hasWrong) badge.className='sec-status all-done';
+  else if(hasWrong) badge.className='sec-status has-wrong';
+  else badge.className='sec-status has-correct';
+  btn.classList.add('visible');
+}
+
+/* ── Update FAB count ── */
+function updateFabCount(){
+  const remaining=ZONES.filter(z=>!state[z.id]).length;
+  document.getElementById('fab-count').textContent=remaining;
+}
+
+/* ── Score ── */
+function updateScore(){
+  const {c,a}=totals();
+  document.getElementById('sc-c').textContent=c;
+  document.getElementById('sc-a').textContent=a;
+  document.getElementById('prog').style.width=Math.round(Object.keys(state).length/ZONES.length*100)+'%';
+}
+
+/* ── Victory ── */
+function showVictory(){
+  const {c,a}=totals();
+  const pct=Math.round(c/a*100);
+  document.getElementById('v-title').textContent=pct===100?'Perfect score!':pct>=80?'Great work!':'Keep practicing!';
+  document.getElementById('v-sub').textContent=pct===100?'Boards ready.':pct>=80?'Strong. Review the red sections.':'Use section Retry buttons!';
+  document.getElementById('v-pct').textContent=pct+'%';
+  document.getElementById('v-detail').textContent=c+'/'+a+' correct';
+  const el=document.getElementById('victory');
+  el.style.display='block';
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── Full reset ── */
+function resetQuiz(){
+  closeDrawer();
+  buildBoard();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+initTheme();
+buildBoard();
+</script>
+</body>
+</html>
